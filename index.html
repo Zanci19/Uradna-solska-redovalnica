@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Uradna šolska redovalnica</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Uradni državni informacijski sistem</p>
+        <h1>Uradna šolska redovalnica</h1>
+        <p>
+          Enoten sistem za vse slovenske osnovne in srednje šole: ocene, urniki,
+          predmeti, udeleženci in varna komunikacija z uradnimi evidencami.
+        </p>
+        <div class="hero-badges">
+          <span>Ministrstvo za vzgojo in izobraževanje</span>
+          <span>Uradni vpis in evidenca</span>
+          <span>Varno in skladno z zakonodajo</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h2>Hiter dostop</h2>
+        <p>Prijava in preklop vloge z uradnimi pravicami.</p>
+        <div class="role-toggle" role="group" aria-label="Izbira vloge">
+          <button class="pill active" data-role="admin">Administracija</button>
+          <button class="pill" data-role="teacher">Učitelj</button>
+          <button class="pill" data-role="student">Učenec</button>
+          <button class="pill" data-role="parent">Starš</button>
+        </div>
+        <div class="quick-links">
+          <button class="ghost" data-jump="auth">Prijava</button>
+          <button class="ghost" data-jump="dashboard">Nadzorna plošča</button>
+          <button class="ghost" data-jump="assessments">Ocene</button>
+          <button class="ghost" data-jump="attendance">Prisotnost</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="auth" class="panel">
+        <div class="panel-header">
+          <h2>Prijava in registracija</h2>
+          <p>
+            Dostop do sistema je omogočen le potrjenim uporabnikom. Učitelji se
+            avtentificirajo preko šole, učenci in starši pa s šolskim identifikatorjem.
+          </p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Prijava</h3>
+            <form id="login-form" class="stack">
+              <label>
+                E-pošta
+                <input name="email" type="email" required placeholder="ime@sola.si" />
+              </label>
+              <label>
+                Geslo
+                <input name="password" type="password" required placeholder="••••••••" />
+              </label>
+              <label>
+                Vloga
+                <select name="role">
+                  <option value="admin">Administracija</option>
+                  <option value="teacher">Učitelj</option>
+                  <option value="student">Učenec</option>
+                  <option value="parent">Starš</option>
+                </select>
+              </label>
+              <button type="submit" class="primary">Prijavi se</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3>Registracija učitelja</h3>
+            <form id="teacher-auth-form" class="stack">
+              <label>
+                Ime in priimek
+                <input name="name" required placeholder="npr. Tanja Potočnik" />
+              </label>
+              <label>
+                Šolska ustanova
+                <input name="school" required placeholder="npr. OŠ Franceta Prešerna" />
+              </label>
+              <label>
+                Šolska identifikacija
+                <input name="schoolId" required placeholder="MIZŠ-ID" />
+              </label>
+              <label>
+                Digitalni podpis ali potrdilo
+                <input name="certificate" required placeholder="identifikator potrdila" />
+              </label>
+              <button type="submit" class="primary">Pošlji v potrditev</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3>Registracija učenca/starša</h3>
+            <form id="student-auth-form" class="stack">
+              <label>
+                Ime in priimek
+                <input name="name" required placeholder="npr. Jan Krevs" />
+              </label>
+              <label>
+                Šola
+                <input name="school" required placeholder="npr. SŠ Tehniška" />
+              </label>
+              <label>
+                Šolska identifikacija
+                <input name="schoolId" required placeholder="EMŠO ali dijaška številka" />
+              </label>
+              <label>
+                Kontakt
+                <input name="contact" required placeholder="email ali telefon" />
+              </label>
+              <button type="submit" class="primary">Ustvari račun</button>
+            </form>
+          </div>
+        </div>
+        <div class="info-banner" id="auth-status">
+          <strong>Stanje avtentikacije:</strong>
+          <span>Ni aktivne prijave.</span>
+        </div>
+      </section>
+      <section id="dashboard" class="panel">
+        <div class="panel-header">
+          <h2>Nadzorna plošča</h2>
+          <p>Pregled stanja redovalnice, povzetki ocen in aktivnosti.</p>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card">
+            <h3>Učenci</h3>
+            <p class="stat" id="stat-students">0</p>
+            <p class="muted">Aktivni vpisani učenci</p>
+          </article>
+          <article class="stat-card">
+            <h3>Učitelji</h3>
+            <p class="stat" id="stat-teachers">0</p>
+            <p class="muted">Nosilci predmetov</p>
+          </article>
+          <article class="stat-card">
+            <h3>Predmeti</h3>
+            <p class="stat" id="stat-subjects">0</p>
+            <p class="muted">Aktivni predmetniki</p>
+          </article>
+          <article class="stat-card">
+            <h3>Ocene v tednu</h3>
+            <p class="stat" id="stat-weekly">0</p>
+            <p class="muted">Zadnjih 7 dni</p>
+          </article>
+        </div>
+        <div class="panel-split">
+          <div>
+            <h3>Obvestila</h3>
+            <ul class="list" id="announcements"></ul>
+          </div>
+          <div>
+            <h3>Hitri pregledi</h3>
+            <ul class="list" id="quick-insights"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="participants" class="panel">
+        <div class="panel-header">
+          <h2>Udeleženci</h2>
+          <p>Upravljanje učencev, učiteljev in skrbnikov.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Dodaj učenca</h3>
+            <form id="student-form" class="stack">
+              <label>
+                Ime in priimek
+                <input name="name" required placeholder="npr. Lana Novak" />
+              </label>
+              <label>
+                Razred
+                <input name="class" required placeholder="npr. 8.a" />
+              </label>
+              <label>
+                Mentor/razrednik
+                <input name="mentor" placeholder="npr. Ana Žagar" />
+              </label>
+              <label>
+                Kontakt starša
+                <input name="contact" placeholder="email ali telefon" />
+              </label>
+              <button type="submit" class="primary">Dodaj učenca</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3>Dodaj učitelja</h3>
+            <form id="teacher-form" class="stack">
+              <label>
+                Ime in priimek
+                <input name="name" required placeholder="npr. Miha Kovač" />
+              </label>
+              <label>
+                Področje
+                <input name="area" required placeholder="npr. matematika" />
+              </label>
+              <label>
+                Kabinet
+                <input name="room" placeholder="npr. B-203" />
+              </label>
+              <label>
+                Kontakt
+                <input name="contact" placeholder="email" />
+              </label>
+              <button type="submit" class="primary">Dodaj učitelja</button>
+            </form>
+          </div>
+        </div>
+        <div class="table-card">
+          <h3>Seznam udeležencev</h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Vloga</th>
+                  <th>Ime</th>
+                  <th>Razred/področje</th>
+                  <th>Kontakt</th>
+                  <th>Opomba</th>
+                </tr>
+              </thead>
+              <tbody id="participants-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="subjects" class="panel">
+        <div class="panel-header">
+          <h2>Predmeti</h2>
+          <p>Načrtovanje predmetov, učnih skupin in ciljev.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Nov predmet</h3>
+            <form id="subject-form" class="stack">
+              <label>
+                Naziv predmeta
+                <input name="name" required placeholder="npr. Naravoslovje" />
+              </label>
+              <label>
+                Učitelj
+                <input name="teacher" required placeholder="npr. Miha Kovač" />
+              </label>
+              <label>
+                Skupina/razred
+                <input name="group" required placeholder="npr. 8.a" />
+              </label>
+              <label>
+                Letni cilji
+                <textarea name="goals" rows="3" placeholder="ključne kompetence in cilji"></textarea>
+              </label>
+              <button type="submit" class="primary">Dodaj predmet</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3>Predmetniki</h3>
+            <ul class="list" id="subjects-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="schedule" class="panel">
+        <div class="panel-header">
+          <h2>Urniki</h2>
+          <p>Organizacija pouka, nadomeščanj, govorilnih ur in izpitov.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Dodaj termin</h3>
+            <form id="schedule-form" class="stack">
+              <label>
+                Dan
+                <select name="day">
+                  <option>Ponedeljek</option>
+                  <option>Torek</option>
+                  <option>Sreda</option>
+                  <option>Četrtek</option>
+                  <option>Petek</option>
+                </select>
+              </label>
+              <label>
+                Ura
+                <input name="time" required placeholder="npr. 08:15" />
+              </label>
+              <label>
+                Predmet
+                <input name="subject" required placeholder="npr. Matematika" />
+              </label>
+              <label>
+                Skupina
+                <input name="group" required placeholder="npr. 8.a" />
+              </label>
+              <label>
+                Lokacija
+                <input name="room" placeholder="npr. B-203" />
+              </label>
+              <button type="submit" class="primary">Dodaj termin</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3>Tedenski urnik</h3>
+            <div class="schedule" id="schedule-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="assessments" class="panel">
+        <div class="panel-header">
+          <h2>Ocene in vrednotenja</h2>
+          <p>Pisna, ustna, izdelek z zagovorom, projektno delo in sprotne povratne informacije.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Zabeleži oceno</h3>
+            <form id="assessment-form" class="stack">
+              <label>
+                Učenec
+                <input name="student" required placeholder="npr. Lana Novak" />
+              </label>
+              <label>
+                Predmet
+                <input name="subject" required placeholder="npr. Matematika" />
+              </label>
+              <label>
+                Vrsta
+                <select name="type">
+                  <option>Pisna ocena</option>
+                  <option>Ustna ocena</option>
+                  <option>Izdelek z zagovorom</option>
+                  <option>Projektno delo</option>
+                  <option>Formativna povratna informacija</option>
+                </select>
+              </label>
+              <label>
+                Ocena / opis
+                <input name="score" required placeholder="npr. 4 ali 'odlično sodelovanje'" />
+              </label>
+              <label>
+                Datum
+                <input name="date" type="date" required />
+              </label>
+              <label>
+                Opombe
+                <textarea name="notes" rows="3" placeholder="dogovorjeni cilji, dodatne naloge"></textarea>
+              </label>
+              <button type="submit" class="primary">Shrani oceno</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3>Zadnje ocene</h3>
+            <ul class="list" id="assessments-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="attendance" class="panel">
+        <div class="panel-header">
+          <h2>Prisotnost</h2>
+          <p>Spremljanje prisotnosti, zamud in opravičil na ravni razreda.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Vnos prisotnosti</h3>
+            <form id="attendance-form" class="stack">
+              <label>
+                Učenec
+                <input name="student" required placeholder="npr. Lana Novak" />
+              </label>
+              <label>
+                Datum
+                <input name="date" type="date" required />
+              </label>
+              <label>
+                Status
+                <select name="status">
+                  <option>Prisoten</option>
+                  <option>Odsoten</option>
+                  <option>Zamuda</option>
+                  <option>Opravičeno</option>
+                </select>
+              </label>
+              <label>
+                Opomba
+                <textarea name="note" rows="2" placeholder="npr. zdravniško opravičilo"></textarea>
+              </label>
+              <button type="submit" class="primary">Shrani prisotnost</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3>Zadnji vnosi</h3>
+            <ul class="list" id="attendance-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="assignments" class="panel">
+        <div class="panel-header">
+          <h2>Naloge in projekti</h2>
+          <p>Domače naloge, projektne zahteve, roki in povratne informacije.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Nova naloga</h3>
+            <form id="assignment-form" class="stack">
+              <label>
+                Predmet
+                <input name="subject" required placeholder="npr. Naravoslovje" />
+              </label>
+              <label>
+                Opis naloge
+                <textarea name="description" rows="3" required placeholder="ključne naloge in kriteriji"></textarea>
+              </label>
+              <label>
+                Razred/skupina
+                <input name="group" required placeholder="npr. 8.a" />
+              </label>
+              <label>
+                Rok oddaje
+                <input name="deadline" type="date" required />
+              </label>
+              <button type="submit" class="primary">Dodaj nalogo</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3>Aktivne naloge</h3>
+            <ul class="list" id="assignments-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="support" class="panel">
+        <div class="panel-header">
+          <h2>Vedenje in podpora</h2>
+          <p>Dogodki, pohvale, individualni načrti in spremljanje podpore.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Dodaj zapis</h3>
+            <form id="support-form" class="stack">
+              <label>
+                Učenec
+                <input name="student" required placeholder="npr. Vid Horvat" />
+              </label>
+              <label>
+                Vrsta zapisa
+                <select name="type">
+                  <option>Pohvala</option>
+                  <option>Opozorilo</option>
+                  <option>Svetovalni pogovor</option>
+                  <option>Načrt podpore</option>
+                </select>
+              </label>
+              <label>
+                Opis
+                <textarea name="description" rows="3" required placeholder="opis dogodka ali dogovora"></textarea>
+              </label>
+              <label>
+                Odgovorna oseba
+                <input name="owner" required placeholder="npr. Ana Žagar" />
+              </label>
+              <button type="submit" class="primary">Shrani zapis</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3>Zadnji zapisi</h3>
+            <ul class="list" id="support-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="administration" class="panel">
+        <div class="panel-header">
+          <h2>Administracija in skladnost</h2>
+          <p>Uradni postopki, evidence, dodeljevanje pravic in uvoz/izvoz podatkov.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Pravice dostopa</h3>
+            <p class="muted">Upravljanje vlog in pravic po šolah.</p>
+            <ul class="list" id="permissions-list"></ul>
+          </article>
+          <article class="card">
+            <h3>Revizijska sled</h3>
+            <p class="muted">Zabeleženi vpisi in spremembe.</p>
+            <ul class="list" id="audit-list"></ul>
+          </article>
+          <article class="card">
+            <h3>Integracije in izvoz</h3>
+            <p class="muted">Povezave z državnimi registri in poročili.</p>
+            <ul class="list" id="integration-list"></ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="reports" class="panel">
+        <div class="panel-header">
+          <h2>Poročila in komunikacija</h2>
+          <p>Digitalni vpogled, povzetki in uradna obvestila.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Napredek učenca</h3>
+            <p class="muted">Sprotna analiza povprečij, trendov in ciljev.</p>
+            <ul class="list" id="progress-list"></ul>
+          </article>
+          <article class="card">
+            <h3>Komunikacija</h3>
+            <p class="muted">Zabeleženi stiki med starši, učenci in učitelji.</p>
+            <ul class="list" id="communication-list"></ul>
+          </article>
+          <article class="card">
+            <h3>Uradni dokumenti</h3>
+            <p class="muted">Predloge za zapisnike, poročila in sklepe.</p>
+            <ul class="list" id="documents-list"></ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Uradna šolska redovalnica · Digitalni sistem za pregledno in varno vodenje ocen.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
